@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>MelTube Video</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <h1>MelTube</h1>
+        <div class="search-bar-container">
+            <input type="text" class="search-bar" placeholder="Search videos...">
+            <button class="search-btn">🔍</button>
+        </div>
+        <hr>
+        <br>
+        <video width="1024" height="720" controls>
+            <source src="Video/zbing.mp4" type="video/mp4">
+        </video>
+        
+        <h3>ตำนานผีญี่ปุ่นปลาหน้าคน | Roblox Geisha CHAPTER 2</h3>
+        
+        <div class="video-info-row">
+            <p>
+                <span class="author">zbing z.</span>
+                <span class="like-dislike-group">
+                    <button class="btn" id="likeBtn" onclick="likeVideo()">
+                        👍 <span id="likeCount">0</span>
+                    </button>
+                    <button class="btn" id="dislikeBtn" onclick="dislikeVideo()">
+                        👎 <span id="dislikeCount">0</span>
+                    </button>
+                </span>
+            </p>
+        </div>
+
+        <hr>
+        <br>
+        <details>
+            <summary>show more</summary>
+            <pre>ตำนานผีญี่ปุ่นปลาหน้าคน | Roblox Geisha CHAPTER 2
+
+#roblox 
+
+MAP : https://www.roblox.com/games/68912309...
+
+LINE STICKER "zbing z. friend" เวอร์ชั่นใหม่มาพร้อมเจ้านาซ่าและซิมบ้าสุดป่วน
+สติกเกอร์ดุ๊กดิ๊ก+เสียงพากษ์สุดน่ารักของพี่แป้ง ดาวน์โหลดได้ที่นี่เลย http://lin.ee/r9gSHl9/sknj/ow
+---------------------------------------­----------------------------------------­--------------------
+::: สนใจติดต่อโฆษณาหรือสปอนเซอร์ :::
+094-8098998
+ติดต่อทีมงาน Online Station (เฉพาะเรื่องงานเท่านั้น)
+อีเมล์ : contact.zbing@gmail.com
+
+สติกเกอร์เวอร์ชั่นแรก - https://store.line.me/stickershop/pro...
+
+ขอบคุณเพื่อนๆ น้องๆ ทุกคนที่ช่วยอุดหนุนพี่แป้งนะคะ
+
+ช่วยกด like & share + Subscribe เพื่อเป็นกำลังใจให้พี่แป้งกันด้วยนะคะ
+contact me :: pan.g@live.com
+
+ขอให้สนุกกับคลิปนะคะ :3
+
+ซื้อสินค้าของพี่แป้ง zbing z. มีทั้งเสื้อ หมวก กระเป๋า และของอื่นๆ ได้ที่นี่ https://goo.gl/R4XXeY
+
+-------------------------------------------------------
+ติดตามแป้งได้ที่
+♥ Facebook   / zbingzee  
+♥ Fan page   / zbingch  
+♥ Instagram   / zbingz  
+♥ Youtube    / zbingzbin­g  
+
+ด้วยรัก ♥
+zbing z
+
+สมัครเป็นพาร์ทเนอร์กับ Online Station เพื่อช่วยพัฒนาให้ช่อง Youtube ของคุณเติบโตขึ้น http://caster.online-station.net
+
+INTRO SONG
+Sparks (feat. Corey Saxon)
+Music by Epidemic Sound (http://www.epidemicsound.com)
+
+#zbingz</pre>
+        </details>
+        <script>
+            let like = 0;
+            let dislike = 0;
+            let userVote = null; // "like" or "dislike"
+
+            function likeVideo() {
+                if (userVote === "like") {
+                    like--;
+                    userVote = null;
+                    document.getElementById('likeBtn').classList.remove('selected');
+                } else {
+                    if (userVote === "dislike") {
+                        dislike--;
+                        document.getElementById('dislikeBtn').classList.remove('selected');
+                    }
+                    like++;
+                    userVote = "like";
+                    document.getElementById('likeBtn').classList.add('selected');
+                    document.getElementById('dislikeBtn').classList.remove('selected');
+                }
+                updateCounts();
+            }
+
+            function dislikeVideo() {
+                if (userVote === "dislike") {
+                    dislike--;
+                    userVote = null;
+                    document.getElementById('dislikeBtn').classList.remove('selected');
+                } else {
+                    if (userVote === "like") {
+                        like--;
+                        document.getElementById('likeBtn').classList.remove('selected');
+                    }
+                    dislike++;
+                    userVote = "dislike";
+                    document.getElementById('dislikeBtn').classList.add('selected');
+                    document.getElementById('likeBtn').classList.remove('selected');
+                }
+                updateCounts();
+            }
+
+            function updateCounts() {
+                document.getElementById('likeCount').textContent = like;
+                document.getElementById('dislikeCount').textContent = dislike;
+            }
+        </script>
+    </body>
+</html>
